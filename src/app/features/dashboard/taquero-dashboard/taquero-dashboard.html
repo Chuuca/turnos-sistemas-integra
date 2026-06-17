@@ -1,0 +1,68 @@
+@if (config()) {
+  <div class="db-screen">
+  <div class="db-header">
+  <h1>Panel Taquero</h1>
+  <a routerLink="/" class="db-home">&#8962; Inicio</a>
+  <div class="db-clock">{{ horaActual() }}</div>
+  <div class="db-logo">Sistemas Integra</div>
+</div>
+
+    <div class="db-turno-actual">
+      <span class="db-label">Turno en atencion</span>
+      <span class="db-turno-num">{{ config()!.taquero.turnoActual }}</span>
+    </div>
+
+    <!-- Botones grandes -->
+    <div class="db-botones">
+      <button class="btn-grande btn-verde" (click)="avanzarTurno()">
+        Avanzar turno
+      </button>
+      <button class="btn-grande btn-amarillo" (click)="cancelarTurno()">
+        Cancelar turno
+      </button>
+      <button class="btn-grande btn-rojo" (click)="retrocederTurno()">
+        Atrasar turno
+      </button>
+    </div>
+
+    <!-- Proximos 3 turnos -->
+    <div class="db-section-title">Proximos turnos</div>
+    <div class="db-proximos">
+      @for (numero of proximosNumeros(); track $index; let i = $index) {
+        <div class="db-proximo-card">
+          <div class="db-proximo-num">{{ numero }}</div>
+          <div class="db-proximo-time">{{ formatMMSS(proximosSeg()[i]) }}</div>
+        </div>
+      }
+    </div>
+
+    <!-- Opciones avanzadas (plegable en celular) -->
+    <details class="db-avanzado">
+      <summary>Mas opciones</summary>
+
+      <div class="db-section-title">Tiempo de atencion estimado (turno actual)</div>
+      <div class="db-input-row">
+        <input type="number" min="1" [(ngModel)]="inputTiempoAtencion">
+        <span>min</span>
+        <button class="btn-guardar" (click)="guardarTiempoAtencion()">Aplicar</button>
+      </div>
+
+      <div class="db-section-title">Arrancar turno en</div>
+      <div class="db-input-row">
+        <input type="number" min="1" [(ngModel)]="inputArrancarEn">
+        <button class="btn-guardar" (click)="arrancarEnTurno()">Arrancar</button>
+      </div>
+
+      <div class="db-section-title">Configuracion</div>
+      <div class="db-input-row">
+        <input type="number" min="1" [(ngModel)]="inputTiempoPorTurno">
+        <span>min / turno</span>
+        <button class="btn-guardar" (click)="guardarTiempoPorTurno()">Guardar</button>
+      </div>
+      <a class="btn-config" routerLink="/configuracion">Abrir configuracion completa</a>
+    </details>
+
+  </div>
+} @else {
+  <p>Cargando...</p>
+}

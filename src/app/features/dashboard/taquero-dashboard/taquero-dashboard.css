@@ -1,0 +1,280 @@
+
+
+.db-screen {
+  background: #f5ebe0;
+  min-height: 500px;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+}
+
+.db-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.db-clock {
+  font-size: 11px;
+  color: #999;
+  font-family: monospace;
+}
+
+.db-header h1 {
+  font-size: 18px;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.db-logo {
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.db-turno-actual {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.db-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8B4513;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.db-turno-num {
+  font-size: 48px;
+  font-weight: 900;
+  color: #2c3e50;
+}
+
+.db-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.btn-grande {
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: 18px 8px;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn-grande:active {
+  transform: scale(0.97);
+}
+
+.btn-verde {
+  background: #2a9d8f;
+  font-size: 14px;
+}
+.btn-verde:hover { background: #228177; }
+
+.btn-amarillo { background: #ffb703; color: #2c3e50; }
+.btn-amarillo:hover { background: #e6a503; }
+
+.btn-rojo {
+  background: #d62828;
+  font-size: 11px;
+}
+.btn-rojo:hover { background: #b51f1f; }
+
+.db-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8B4513;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 16px 0 8px;
+}
+
+.db-proximos {
+  display: flex;
+  gap: 8px;
+}
+
+.db-proximo-card {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.db-proximo-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #2c3e50;
+}
+
+.db-proximo-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e67e22;
+  font-family: monospace;
+  margin-top: 4px;
+}
+
+.db-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.db-input-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d62828;
+  text-align: center;
+  outline: none;
+}
+
+.db-input-row input:focus { border-color: #e67e22; }
+
+.db-input-row span {
+  font-size: 12px;
+  color: #888;
+}
+
+.btn-guardar {
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-guardar:hover { background: #d35400; }
+
+.btn-config {
+  display: block;
+  margin-top: 16px;
+  width: 100%;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.btn-config:hover { background: #1a252f; }
+
+/* ════ Plegable "Mas opciones" ════ */
+.db-avanzado {
+  margin-top: 16px;
+  border-top: 1px solid #e0d5c5;
+  padding-top: 8px;
+}
+
+.db-avanzado summary {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8B4513;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.db-avanzado summary::-webkit-details-marker {
+  display: none;
+}
+
+.db-avanzado summary::after {
+  content: ' \25BC';
+  font-size: 9px;
+}
+
+.db-avanzado[open] summary::after {
+  content: ' \25B2';
+}
+
+/* ════ RESPONSIVE: celular ════ */
+@media (max-width: 600px) {
+  .db-screen {
+    padding: 16px;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .db-turno-num {
+    font-size: 64px;
+  }
+
+  .db-botones {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .btn-verde {
+    font-size: 22px;
+    padding: 32px 12px;
+  }
+
+  .btn-amarillo,
+  .btn-rojo {
+    font-size: 16px;
+    padding: 18px 12px;
+  }
+
+  .db-proximos {
+    gap: 6px;
+  }
+
+  .db-proximo-num {
+    font-size: 24px;
+  }
+
+  .db-proximo-time {
+    font-size: 14px;
+  }
+}
+.db-home {
+  font-size: 11px;
+  color: #e67e22;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1.5px solid #e67e22;
+  border-radius: 8px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.db-home:hover {
+  background: #e67e22;
+  color: white;
+}

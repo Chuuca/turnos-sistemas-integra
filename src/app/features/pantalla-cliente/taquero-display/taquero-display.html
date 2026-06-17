@@ -1,0 +1,29 @@
+<div class="tq-screen">
+<div class="tq-topbar">
+  <span class="tq-brand">Tu Turno</span>
+  <a routerLink="/" class="tq-home">&#8962; Inicio</a>
+  <span class="tq-clock">{{ horaActual() }}</span>
+</div>
+
+  <div class="tq-en-atencion">
+    <div class="tq-label">En atencion</div>
+    <div class="tq-turno-circle">
+      <div class="tq-turno-num">{{ turnoActual() }}</div>
+    </div>
+    <div class="tq-tiempo-est">
+      Tiempo de atencion estimado:
+      <b>{{ tiempoAtencionMin() }} {{ tiempoAtencionMin() === 1 ? 'minuto' : 'minutos' }}</b>
+    </div>
+  </div>
+
+  <div class="tq-proximos-title">Proximos turnos</div>
+  <div class="proximos-row">
+  @for (numero of proximosNumeros(); track $index; let i = $index) {
+      <div class="proximo-card">
+        <div class="proximo-num">{{ numero }}</div>
+        <div class="proximo-label">Tiempo estimado</div>
+        <div class="proximo-time">{{ formatMMSS(proximosSeg()[i]) }}</div>
+      </div>
+    }
+  </div>
+</div>

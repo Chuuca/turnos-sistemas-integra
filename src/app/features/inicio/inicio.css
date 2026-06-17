@@ -1,0 +1,89 @@
+.in-screen {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #023047 0%, #03182b 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.in-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.in-header h1 {
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 0 0 6px;
+}
+
+.in-header p {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.in-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.in-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.in-card:active {
+  transform: scale(0.96);
+}
+
+.in-card:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.in-icon {
+  font-size: 36px;
+}
+
+.in-label {
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.in-sub {
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  text-align: center;
+}
+
+.in-card-display .in-icon { filter: hue-rotate(0deg); }
+.in-card-dashboard { border-color: rgba(42,157,143,0.3); }
+.in-card-config { border-color: rgba(255,183,3,0.3); }
+.in-card-reportes { border-color: rgba(108,92,231,0.3); }
+
+@media (max-width: 420px) {
+  .in-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+}

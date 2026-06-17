@@ -1,0 +1,135 @@
+.tq-screen {
+  background: linear-gradient(160deg, #023047 0%, #03182b 100%);
+  min-height: 500px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.tq-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tq-brand {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.tq-clock {
+  font-size: 12px;
+  opacity: 0.5;
+  font-family: monospace;
+}
+
+.tq-en-atencion {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.tq-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ffb703;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.tq-turno-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fb8500, #d62828);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 0 0 8px rgba(255,183,3,0.12), 0 10px 30px rgba(214,40,40,0.4);
+}
+
+.tq-turno-num {
+  font-size: 64px;
+  font-weight: 900;
+}
+
+.tq-tiempo-est {
+  font-size: 15px;
+  color: #fffaf0;
+  opacity: 0.85;
+}
+
+.tq-tiempo-est b {
+  color: #ffb703;
+  font-size: 19px;
+}
+
+.tq-proximos-title {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.45;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.proximos-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.proximo-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  flex: 1;
+}
+
+.proximo-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+}
+
+.proximo-label {
+  font-size: 9px;
+  opacity: 0.45;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 6px 0;
+}
+
+.proximo-time {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffb703;
+  font-family: monospace;
+}
+.tq-home {
+  color: #ffb703;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  border: 1.5px solid #ffb703;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tq-home:hover {
+  background: #ffb703;
+  color: #023047;
+}

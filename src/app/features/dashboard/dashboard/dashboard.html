@@ -1,0 +1,7 @@
+@if (modalidad() === 'turno') {
+  <app-taquero-dashboard></app-taquero-dashboard>
+} @else if (modalidad() === 'mesa') {
+  <app-restaurante-dashboard></app-restaurante-dashboard>
+} @else {
+  <p>Cargando...</p>
+}

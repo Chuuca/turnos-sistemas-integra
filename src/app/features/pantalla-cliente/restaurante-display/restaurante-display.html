@@ -1,0 +1,34 @@
+<div class="rt-screen">
+<div class="rt-topbar">
+  <span class="rt-brand">Restaurante</span>
+  <a routerLink="/" class="rt-home">&#8962; Inicio</a>
+  <span class="rt-clock">{{ horaActual() }}</span>
+</div>
+
+  @if (enAtencion()) {
+    <div class="rt-en-atencion">
+      <div class="rt-label">En atencion</div>
+      <div class="rt-mensaje">Acerquese por favor</div>
+      <div class="rt-cliente-card">
+        <span class="rt-cliente-nombre">{{ enAtencion()!.nombre }}</span>
+        <span class="rt-cliente-personas">{{ enAtencion()!.personas }}PX</span>
+      </div>
+    </div>
+  } @else {
+    <div class="rt-en-atencion">
+      <div class="rt-label">Sin clientes en espera</div>
+    </div>
+  }
+
+  @if (proximos().length > 0) {
+    <div class="rt-proximos-title">Proximos</div>
+    <div class="rt-proximos-row">
+      @for (cliente of proximos(); track cliente.id) {
+        <div class="rt-proximo-card">
+          <span class="rt-proximo-nombre">{{ cliente.nombre }}</span>
+          <span class="rt-proximo-personas">{{ cliente.personas }}PX</span>
+        </div>
+      }
+    </div>
+  }
+</div>

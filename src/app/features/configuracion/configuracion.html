@@ -1,0 +1,99 @@
+@if (config()) {
+  <div class="cfg-screen">
+    <h1 class="cfg-title">Configuracion</h1>
+<a routerLink="/" class="cfg-home">&#8962; Volver a Inicio</a>
+    <!-- ════ MODALIDAD ACTIVA ════ -->
+    <section class="cfg-panel">
+      <h2 class="cfg-panel-title">Modalidad activa</h2>
+      <div class="cfg-modalidad-row">
+        <button
+          class="btn-modalidad"
+          [class.activo]="config()!.modalidad === 'turno'"
+          (click)="cambiarModalidad('turno')">
+          Panel por Turnos
+        </button>
+        <button
+          class="btn-modalidad"
+          [class.activo]="config()!.modalidad === 'mesa'"
+          (click)="cambiarModalidad('mesa')">
+          Panel por Mesa
+        </button>
+      </div>
+      <p class="cfg-hint">
+        Define que vista se muestra en /display y /dashboard para todos los dispositivos conectados.
+      </p>
+    </section>
+
+    <!-- ════ PANEL POR TURNOS ════ -->
+    <section class="cfg-panel">
+      <h2 class="cfg-panel-title">Panel por Turnos</h2>
+
+      <div class="cfg-field">
+        <label>Tiempo de atencion por turno (minutos)</label>
+        <div class="cfg-input-row">
+          <input type="number" min="1" [(ngModel)]="inputTiempoPorTurno">
+          <span>min / turno</span>
+          <button class="btn-guardar" (click)="guardarTiempoPorTurno()">Guardar</button>
+        </div>
+        <p class="cfg-hint">
+          Este valor calcula automaticamente la cuenta regresiva de los proximos turnos
+          en la pantalla cliente (1x, 2x, 3x este valor).
+        </p>
+      </div>
+    </section>
+
+    <!-- ════ PANEL POR MESA ════ -->
+    <section class="cfg-panel">
+      <h2 class="cfg-panel-title">Panel por Mesa</h2>
+
+      <div class="cfg-field">
+        <label>Tiempo estimado para asignar una mesa (minutos)</label>
+        <div class="cfg-input-row">
+          <input type="number" min="1" [(ngModel)]="inputTiempoEstimadoMesa">
+          <span>min</span>
+          <button class="btn-guardar" (click)="guardarTiempoEstimadoMesa()">Guardar</button>
+        </div>
+        <p class="cfg-hint">
+          Tiempo recomendado mostrado al cliente mientras espera una mesa.
+        </p>
+      </div>
+
+      <div class="cfg-field">
+        <label>Umbral de sobremesa (minutos)</label>
+        <div class="cfg-input-row">
+          <input type="number" min="1" [(ngModel)]="inputUmbralSobremesa">
+          <span>min</span>
+          <button class="btn-guardar" (click)="guardarUmbralSobremesa()">Guardar</button>
+        </div>
+        <p class="cfg-hint">
+          Tiempo de atencion en mesa a partir del cual se considera "sobremesa" en los reportes (ej. 90 = 1:30 hrs).
+        </p>
+      </div>
+
+      <div class="cfg-field">
+        <label>Nombres de mesas</label>
+        <div class="cfg-input-row">
+          <input type="text" placeholder="ej. Mesa 1, Barra 2..." [(ngModel)]="inputNuevaMesa">
+          <button class="btn-guardar" (click)="agregarMesa()">Agregar</button>
+        </div>
+
+        @if (mesas().length > 0) {
+          <ul class="cfg-mesas-list">
+            @for (mesa of mesas(); track $index; let i = $index) {
+              <li>
+                <span>{{ mesa }}</span>
+                <button class="btn-eliminar" (click)="eliminarMesa(i)">&#x2715;</button>
+              </li>
+            }
+          </ul>
+          <button class="btn-guardar-mesas" (click)="guardarMesas()">Guardar lista de mesas</button>
+        } @else {
+          <p class="cfg-hint">Aun no hay mesas configuradas.</p>
+        }
+      </div>
+    </section>
+
+  </div>
+} @else {
+  <p>Cargando...</p>
+}

@@ -1,0 +1,126 @@
+.rp-screen {
+  background: #f5ebe0;
+  min-height: 500px;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.rp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.rp-header h1 {
+  font-size: 18px;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.rp-link {
+  font-size: 11px;
+  color: #e67e22;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.rp-rango-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.btn-rango {
+  flex: 1;
+  background: white;
+  border: 2px solid #e0d5c5;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8B4513;
+  cursor: pointer;
+}
+
+.btn-rango.activo {
+  background: #e67e22;
+  border-color: #e67e22;
+  color: white;
+}
+
+.rp-cargando {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  padding: 30px;
+}
+
+.rp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.rp-card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-left: 4px solid #2a9d8f;
+}
+
+.rp-card-warn {
+  border-left-color: #d62828;
+}
+
+.rp-card-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #2c3e50;
+}
+
+.rp-card-label {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 700px) {
+  .rp-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .rp-rango-row {
+    flex-wrap: wrap;
+  }
+
+  .btn-rango {
+    flex: 1 1 calc(50% - 4px);
+  }
+
+  .rp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.rp-link {
+  font-size: 11px;
+  color: #e67e22;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1.5px solid #e67e22;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.rp-link:hover {
+  background: #e67e22;
+  color: white;
+}

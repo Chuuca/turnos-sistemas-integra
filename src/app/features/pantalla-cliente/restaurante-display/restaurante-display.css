@@ -1,0 +1,129 @@
+.rt-screen {
+  background: linear-gradient(160deg, #023047 0%, #03182b 100%);
+  min-height: 500px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.rt-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.rt-brand {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.rt-clock {
+  font-size: 12px;
+  opacity: 0.5;
+  font-family: monospace;
+}
+
+.rt-en-atencion {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.rt-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ffb703;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.rt-mensaje {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.rt-cliente-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #fb8500, #d62828);
+  border-radius: 16px;
+  padding: 20px 36px;
+  box-shadow: 0 10px 30px rgba(214,40,40,0.4);
+}
+
+.rt-cliente-nombre {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.rt-cliente-personas {
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.rt-proximos-title {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.45;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.rt-proximos-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.rt-proximo-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rt-proximo-nombre {
+  font-size: 20px;
+  font-weight: 900;
+  color: white;
+}
+
+.rt-proximo-personas {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffb703;
+}
+.rt-home {
+  color: #ffb703;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  border: 1.5px solid #ffb703;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.rt-home:hover {
+  background: #ffb703;
+  color: #023047;
+}

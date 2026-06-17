@@ -1,0 +1,192 @@
+.cfg-screen {
+  background: #f5ebe0;
+  min-height: 500px;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.cfg-title {
+  font-size: 20px;
+  color: #2c3e50;
+  margin: 0 0 16px;
+}
+
+.cfg-panel {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.cfg-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8B4513;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f5ebe0;
+}
+
+.cfg-field {
+  margin-bottom: 14px;
+}
+
+.cfg-field:last-child {
+  margin-bottom: 0;
+}
+
+.cfg-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.cfg-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cfg-input-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d62828;
+  outline: none;
+}
+
+.cfg-input-row input[type="number"] {
+  text-align: center;
+}
+
+.cfg-input-row input:focus { border-color: #e67e22; }
+
+.cfg-input-row span {
+  font-size: 12px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.cfg-hint {
+  font-size: 11px;
+  color: #999;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.btn-guardar {
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-guardar:hover { background: #d35400; }
+
+.cfg-mesas-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cfg-mesas-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5ebe0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.btn-eliminar {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-eliminar:hover { background: #c0392b; }
+
+.btn-guardar-mesas {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn-guardar-mesas:hover { background: #1a252f; }
+.cfg-modalidad-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-modalidad {
+  flex: 1;
+  background: #f5ebe0;
+  border: 2px solid #e0d5c5;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8B4513;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-modalidad:hover {
+  border-color: #e67e22;
+}
+
+.btn-modalidad.activo {
+  background: #e67e22;
+  border-color: #e67e22;
+  color: white;
+}
+.cfg-home {
+  display: inline-block;
+  font-size: 11px;
+  color: #e67e22;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1.5px solid #e67e22;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-bottom: 16px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cfg-home:hover {
+  background: #e67e22;
+  color: white;
+}

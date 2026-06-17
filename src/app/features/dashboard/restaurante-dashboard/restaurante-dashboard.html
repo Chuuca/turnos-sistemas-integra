@@ -1,0 +1,118 @@
+<div class="rd-screen">
+<div class="rd-header">
+  <h1>Panel Hostess</h1>
+  <a routerLink="/" class="rd-home">&#8962; Inicio</a>
+  <div class="rd-logo">Sistemas Integra</div>
+</div>
+  <!-- Formulario agregar -->
+  <div class="rd-section-title">Agregar a la fila</div>
+  <div class="rd-add-form">
+    <input type="text" placeholder="Nombre (ej. FLORES)" [(ngModel)]="inputNombre">
+    <input type="number" min="1" placeholder="# personas" [(ngModel)]="inputPersonas">
+    <button class="btn-agregar" (click)="agregarCliente()">Agregar</button>
+  </div>
+
+  <!-- Lista de mesas en espera -->
+  <div class="rd-section-title">Mesas en espera ({{ fila().length }})</div>
+
+  @if (fila().length === 0) {
+    <p class="rd-empty">Sin clientes en espera.</p>
+  } @else {
+    <div class="rd-lista">
+      @for (cliente of fila(); track cliente.id; let i = $index) {
+        <div class="rd-fila-item" [class.rd-primero]="i === 0">
+          <div class="rd-fila-info">
+            <span class="rd-fila-nombre">{{ cliente.nombre }}</span>
+            <span class="rd-fila-personas">{{ cliente.personas }}PX</span>
+          </div>
+          <div class="rd-fila-acciones">
+            <button class="btn-asignar" (click)="abrirSelectorMesa(cliente)">Asignar mesa</button>
+            <button class="btn-cancelar" (click)="cancelarCliente(cliente.id)">&#x2715;</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Opciones secundarias (plegable en celular) -->
+  <details class="rd-avanzado" open>
+    <summary>Mesas ocupadas ({{ mesasOcupadas().length }})</summary>
+
+    @if (mesasOcupadas().length === 0) {
+      <p class="rd-empty">Ninguna mesa ocupada.</p>
+    } @else {
+      <div class="rd-lista">
+        @for (cliente of mesasOcupadas(); track cliente.id) {
+          <div class="rd-fila-item">
+            <div class="rd-fila-info">
+              <span class="rd-fila-nombre">{{ cliente.nombre }}</span>
+              <span class="rd-fila-personas">{{ cliente.personas }}PX</span>
+              <span class="rd-res-hora">{{ cliente.mesaAsignada }}</span>
+            </div>
+            <div class="rd-fila-acciones">
+              <button class="btn-liberar" (click)="liberarMesa(cliente)">Liberar mesa</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </details>
+
+  <details class="rd-avanzado">
+    <summary>Reservaciones ({{ reservaciones().length }})</summary>
+
+    <div class="rd-add-form rd-add-form-res">
+      <input type="text" placeholder="Nombre" [(ngModel)]="inputResNombre">
+      <input type="number" min="1" placeholder="# personas" [(ngModel)]="inputResPersonas">
+      <input type="text" placeholder="Hora (ej. 8:00 PM)" [(ngModel)]="inputResHora">
+      <button class="btn-agregar" (click)="agregarReservacion()">Agregar</button>
+    </div>
+
+    @if (reservaciones().length === 0) {
+      <p class="rd-empty">Sin reservaciones pendientes.</p>
+    } @else {
+      <div class="rd-lista">
+        @for (res of reservaciones(); track res.id) {
+          <div class="rd-fila-item">
+            <div class="rd-fila-info">
+              <span class="rd-fila-nombre">{{ res.nombre }}</span>
+              <span class="rd-fila-personas">{{ res.personas }}PX</span>
+              <span class="rd-res-hora">{{ res.fechaHora }}</span>
+            </div>
+            <div class="rd-fila-acciones">
+              <button class="btn-asignar" (click)="pasarAFila(res)">Pasar a fila</button>
+              <button class="btn-cancelar" (click)="cancelarReservacion(res.id)">&#x2715;</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </details>
+
+  <a class="btn-config" routerLink="/configuracion">Abrir configuracion completa</a>
+</div>
+
+<!-- Modal selector de mesa -->
+@if (clienteParaAsignar()) {
+  <div class="rd-modal-overlay" (click)="cerrarSelectorMesa()">
+    <div class="rd-modal" (click)="$event.stopPropagation()">
+      <h3>Asignar mesa a {{ clienteParaAsignar()!.nombre }}</h3>
+
+      @if (mesasLibres().length === 0) {
+        <p class="rd-empty">No hay mesas libres configuradas.</p>
+      } @else {
+        <select [(ngModel)]="mesaSeleccionada" class="rd-select">
+          <option value="">Selecciona una mesa</option>
+          @for (mesa of mesasLibres(); track mesa) {
+            <option [value]="mesa">{{ mesa }}</option>
+          }
+        </select>
+      }
+
+      <div class="rd-modal-acciones">
+        <button class="btn-cancelar-modal" (click)="cerrarSelectorMesa()">Cancelar</button>
+        <button class="btn-agregar" (click)="confirmarAsignacion()" [disabled]="!mesaSeleccionada()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+}

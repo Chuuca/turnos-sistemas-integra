@@ -1,0 +1,334 @@
+.rd-screen {
+  background: #f5ebe0;
+  min-height: 500px;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.rd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.rd-header h1 {
+  font-size: 18px;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.rd-logo {
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.rd-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8B4513;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 16px 0 8px;
+}
+
+.rd-add-form {
+  display: flex;
+  gap: 8px;
+}
+
+.rd-add-form input[type="text"] {
+  flex: 2;
+}
+
+.rd-add-form input[type="number"] {
+  flex: 1;
+}
+
+.rd-add-form input {
+  padding: 9px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.rd-add-form input:focus { border-color: #e67e22; }
+
+.btn-agregar {
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-agregar:hover { background: #219a52; }
+
+.rd-empty {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+  padding: 16px;
+}
+
+.rd-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rd-fila-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.rd-fila-item.rd-primero {
+  border-left: 4px solid #2a9d8f;
+}
+
+.rd-fila-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rd-fila-nombre {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.rd-fila-personas {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e67e22;
+  background: #fff3e0;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.rd-fila-acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-asignar {
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-asignar:hover { background: #2980b9; }
+
+.btn-cancelar {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover { background: #c0392b; }
+
+.btn-config {
+  display: block;
+  margin-top: 20px;
+  width: 100%;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.rd-res-hora {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6c5ce7;
+  background: #f0edff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.rd-add-form input[type="text"]:nth-of-type(2) {
+  flex: 1;
+}
+.rd-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.rd-modal {
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.rd-modal h3 {
+  font-size: 15px;
+  color: #2c3e50;
+  margin: 0 0 16px;
+}
+
+.rd-select {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.rd-modal-acciones {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn-cancelar-modal {
+  background: #eee;
+  color: #555;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-agregar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-liberar {
+  background: #8e44ad;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-liberar:hover { background: #732d91; }
+.btn-config:hover { background: #1a252f; }
+/* ════ Plegables (Mesas ocupadas / Reservaciones) ════ */
+.rd-avanzado {
+  margin-top: 16px;
+  border-top: 1px solid #e0d5c5;
+  padding-top: 8px;
+}
+
+.rd-avanzado summary {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8B4513;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.rd-avanzado summary::-webkit-details-marker {
+  display: none;
+}
+
+.rd-avanzado summary::after {
+  content: ' \25BC';
+  font-size: 9px;
+}
+
+.rd-avanzado[open] summary::after {
+  content: ' \25B2';
+}
+
+/* ════ RESPONSIVE: celular ════ */
+@media (max-width: 600px) {
+  .rd-screen {
+    padding: 16px;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .rd-add-form {
+    flex-wrap: wrap;
+  }
+
+  .rd-add-form input[type="text"],
+  .rd-add-form input[type="number"] {
+    flex: 1 1 100%;
+  }
+
+  .rd-add-form .btn-agregar {
+    flex: 1 1 100%;
+  }
+
+  .rd-add-form-res input {
+    flex: 1 1 100%;
+  }
+
+  .rd-fila-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .rd-fila-acciones {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+  }
+
+  .rd-fila-acciones .btn-asignar,
+  .rd-fila-acciones .btn-liberar {
+    flex: 1;
+  }
+
+  .rd-modal {
+    width: 90%;
+    max-width: 320px;
+  }
+}
+.rd-home {
+  font-size: 11px;
+  color: #e67e22;
+  text-decoration: none;
+  font-weight: 700;
+}

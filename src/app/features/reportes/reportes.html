@@ -1,0 +1,63 @@
+<div class="rp-screen">
+ <div class="rp-header">
+  <h1>Reportes</h1>
+  <div class="rp-links">
+    <a routerLink="/" class="rp-link">Inicio</a>
+    <a routerLink="/configuracion" class="rp-link">Configuracion</a>
+  </div>
+</div>
+
+  <div class="rp-rango-row">
+    <button class="btn-rango" [class.activo]="rangoActivo() === 'hoy'" (click)="cambiarRango('hoy')">Hoy</button>
+    <button class="btn-rango" [class.activo]="rangoActivo() === 'semana'" (click)="cambiarRango('semana')">7 dias</button>
+    <button class="btn-rango" [class.activo]="rangoActivo() === 'mes'" (click)="cambiarRango('mes')">30 dias</button>
+  </div>
+
+  @if (cargando()) {
+    <p class="rp-cargando">Calculando...</p>
+  } @else if (modalidad() === 'turno' && reporteTaquero()) {
+    <div class="rp-grid">
+      <div class="rp-card">
+        <div class="rp-card-num">{{ reporteTaquero()!.turnosAtendidos }}</div>
+        <div class="rp-card-label">Turnos atendidos</div>
+      </div>
+      <div class="rp-card rp-card-warn">
+        <div class="rp-card-num">{{ reporteTaquero()!.turnosCancelados }}</div>
+        <div class="rp-card-label">Clientes abandonaron</div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-card-num">
+          {{ reporteTaquero()!.tiempoPromedioAtencionMin !== null ? (reporteTaquero()!.tiempoPromedioAtencionMin + ' min') : '—' }}
+        </div>
+        <div class="rp-card-label">Tiempo promedio de atencion</div>
+      </div>
+    </div>
+  } @else if (modalidad() === 'mesa' && reporteRestaurante()) {
+    <div class="rp-grid">
+      <div class="rp-card">
+        <div class="rp-card-num">{{ reporteRestaurante()!.mesasAtendidas }}</div>
+        <div class="rp-card-label">Mesas atendidas</div>
+      </div>
+      <div class="rp-card rp-card-warn">
+        <div class="rp-card-num">{{ reporteRestaurante()!.clientesAbandonaron }}</div>
+        <div class="rp-card-label">Clientes abandonaron</div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-card-num">
+          {{ reporteRestaurante()!.tiempoPromedioEsperaMin !== null ? (reporteRestaurante()!.tiempoPromedioEsperaMin + ' min') : '—' }}
+        </div>
+        <div class="rp-card-label">Tiempo promedio de espera</div>
+      </div>
+      <div class="rp-card">
+        <div class="rp-card-num">
+          {{ reporteRestaurante()!.tiempoPromedioAtencionMin !== null ? (reporteRestaurante()!.tiempoPromedioAtencionMin + ' min') : '—' }}
+        </div>
+        <div class="rp-card-label">Tiempo promedio en mesa</div>
+      </div>
+      <div class="rp-card rp-card-warn">
+        <div class="rp-card-num">{{ reporteRestaurante()!.mesasConSobremesa }}</div>
+        <div class="rp-card-label">Mesas con sobremesa</div>
+      </div>
+    </div>
+  }
+</div>
